@@ -1,65 +1,40 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
+// Every colour, font and size used in the app lives here, so the look can be changed in one place.
 
-import '@/global.css';
+export const colors = {
+  bg: '#080C14',
+  surface: '#0F1624',
+  surfaceHigh: '#172033',
+  border: '#222D45',
+  text: '#F4F7FB',
+  textMuted: '#8D99B0',
+  // Padel-ball lime: the main accent
+  lime: '#C8FF2E',
+  limeSoft: 'rgba(200, 255, 46, 0.14)',
+  onLime: '#0A0E17',
+  // Used when a tournament is nearly full
+  warn: '#FF9F43',
+  // The "LIVE" dot and tag on matches being played right now
+  live: '#FF5252',
+  // Greyed-out look for features that are not available yet
+  locked: '#6B7791',
+};
 
-import { Platform } from 'react-native';
+// Barlow Condensed is loaded in src/app/_layout.tsx
+export const fonts = {
+  displayItalic: 'BarlowCondensed_800ExtraBold_Italic',
+  bold: 'BarlowCondensed_700Bold',
+  semiBold: 'BarlowCondensed_600SemiBold',
+};
 
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
-} as const;
+export const radius = {
+  card: 20,
+  button: 14,
+  pill: 999,
+};
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
-
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
-
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const layout = {
+  maxWidth: 1120,
+  // Screen widths where the layout changes
+  tabletFrom: 640,
+  desktopFrom: 1024,
+};

@@ -1,0 +1,59 @@
+name: Publish the demo
+
+# Builds the website version of the app and publishes it on GitHub Pages, every time the code on
+# the main branch changes. It can also be started by hand from the "Actions" tab on GitHub.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one publish at a time. A newer one replaces one that is still running.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install the app's parts
+        run: npm ci
+
+      - name: Build the website
+        run: npx expo export --platform web
+        env:
+          # The demo lives at https://<name>.github.io/<project>/, so the build is told the folder name
+          EXPO_BASE_URL: /${{ github.event.repository.name }}
+
+      - name: Make links to inner pages work
+        # GitHub Pages shows 404.html when an address has no file. Giving it the same content as the
+        # front page lets the app open the right page when someone refreshes or shares a link.
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
