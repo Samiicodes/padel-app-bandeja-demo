@@ -4,6 +4,16 @@ A demo app for joining affordable padel tournaments. The tournaments are all run
 
 This is a demo: all data is made up, and there are no accounts, payments or database yet.
 
+**Live demo: https://samiicodes.github.io/padel-app-bandeja-demo/** (works on a phone or a computer, nothing to install)
+
+## The live demo
+
+The demo is published with GitHub Pages. Every time the code on the `main` branch changes, GitHub rebuilds and republishes it by itself, which takes about two minutes. You can watch it in the "Actions" tab on GitHub. The steps are in `.github/workflows/deploy.yml`.
+
+The live site sits in a sub-folder of github.io, so the build is told the folder name through `EXPO_BASE_URL` (see `app.config.js`). Running the app on your own computer is not affected.
+
+There is no licence file, so the code is public to look at but not free for others to reuse. Add one if you want that to change.
+
 ## Run it
 
 ```
